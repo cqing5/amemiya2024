@@ -165,16 +165,20 @@ participants %>%
 ```
 
 ### Confirmatory analysis
-
+#### Chi square test
+2 (motivation) x 4 (data selection) contingency table
 ```{r}
-
-# CHI SQUARE: 2 (motivation) x 4 (data selection) contingency table
 tab <- table(data_for_analysis$motivation, data_for_analysis$choice_label)
 print(chisq.test(tab))
-cramersV(tab) # effect size
-fisher.test(tab)
 
-# LOGISTIC REGRESSIONS
+cramersV(tab) # effect size
+
+# fallback
+fisher.test(tab)
+```
+
+#### Logistic regressions
+```{r}
 # supporting comparison cases (option B)
 m_supporting <- glm(select_supporting ~ cond_support + emphasis_island,
                     data = data_for_analysis, family = "binomial")
@@ -188,47 +192,81 @@ m_rejecting <- glm(select_rejecting ~ cond_reject + emphasis_island,
 summary(m_rejecting)
 confint(m_rejecting)
 exp(coef(m_rejecting))    # odds ratios
-
 ```
+
 
 *Side-by-side graph with original graph is ideal here*
 ```{r}
-# version 1
-ggplot(data_for_analysis, aes(x = motivation, fill = choice_label)) +
-  geom_bar(position = position_dodge(), color = "black") +
-  scale_x_discrete(labels = c("Motivated to Support", "Motivated to Reject")) +
-  scale_fill_manual(
-    breaks = c("target_only", "target_support", "target_reject", "target_all"),
-    labels = c("Target Only", "Target + Supporting Comparisons",
-               "Target + Rejecting Comparisons", "Target + All Comparisons"),
-    values = c(target_only = "purple", target_support = "orange",
-               target_reject = "blue", target_all = "gray70")
-  ) +
-  labs(x = "Condition", y = "# Participants Selected Data for Nightly News",
-       fill = "Graph Options") +
-  theme_minimal()
+choice_levels <- c("target_only", "target_support", "target_reject", "target_all")
 
-# version 2
-ggplot(data_for_analysis, aes(x = motivation, fill = choice_label)) +
-  geom_bar(position = position_dodge(), color = "black") +
+data_for_analysis %>%
+  mutate(choice_label = factor(as.character(choice_label), levels = choice_levels)) %>%
+  count(motivation, choice_label, .drop = FALSE) %>%   # .drop = FALSE keeps zero-count bars
+  ggplot(aes(x = motivation, y = n, fill = choice_label)) +
+  geom_col(position = position_dodge(), color = "black", width = 0.5) +
   scale_x_discrete(labels = c("Motivated to Support", "Motivated to Reject")) +
   scale_fill_manual(
-    breaks = c("target_only", "target_support", "target_reject", "target_all"),
     labels = c("Target Only", "Target + Supporting Comparisons",
                "Target + Rejecting Comparisons", "Target + All Comparisons"),
-    values = c(target_only = "#E69F00", target_support = "#56B4E9",
-               target_reject = "#009E73", target_all = "#CC79A7")
+    values = c("purple", "orange", "blue", "gray70"),
+    drop = FALSE
   ) +
+  scale_y_continuous(expand = expansion(mult = c(0.03, 0.05))) +
   labs(x = "Condition", y = "# Participants Selected Data for Nightly News",
-       fill = "Graph Options") +
+       fill = "Data Options") +
   theme_classic()
-
 ```
 
 ### Exploratory analyses
 For a secondary analysis, I will test whether the emphasized dimension (islands vs. U.S. states) predicts participants’ graph choice and whether it interacts with experimental condition, as in the original study.
 
 I will analyze participants' open-ended responses explaining their selections ("Imagine that someone saw all of the data for all 5 cities, and asked why you to explain why you chose to show this particular graph"). These qualitative responses will be explored to make sense of the graph selections. Of interest here is the extent to which participants mention that Hawaii shares similarities with the locations that they chose (e.g., if they chose to only show the others islands, if they say Hawaii is more similar to other islands than the other U.S. states). It is expected that participants will be especially likely to claim similarity when those locations' data support their causal claim.
+
+```{r}
+library(jsonlite)
+
+# turn one JSON string from the response column into a table with one row per question/answer
+# return empty table if row has no open-ended response (those rows will get dropped when unnested)
+parse_response <- function(x) {
+  if (is.na(x) || !str_detect(x, "convince_audience|justify_choice")) return(tibble())
+  parsed <- tryCatch(fromJSON(x), error = function(e) NULL)
+  # if JSON couldn't be read, return an empty table
+  if (is.null(parsed)) return(tibble())
+  # output table
+  tibble(question = names(parsed), answer = unlist(parsed, use.names = FALSE))
+}
+
+# create one row per open-ended answer, joined to each p's graph choice and condition
+open_ended <- raw_data %>%
+  # keep only columns needed to identify p 
+  select(source_file, subject_id, response) %>%
+  # run parse_response fxn on every row to make column where each cell has a table with the question and answer
+  mutate(parsed = map(response, parse_response)) %>%
+  # drop rows with an empty table
+  unnest(parsed) %>%
+  # attach each p's condition, emphasis, and graph selection; use inner join to keep only participants in data_for_analysis (those who passed the checks and made a choice)
+  inner_join(
+    data_for_analysis %>% select(source_file, subject_id, motivation, emphasis, choice_label),
+    by = c("source_file", "subject_id")
+  ) %>%
+  # drop raw JSON column (now parsed)
+  select(-response)
+
+# show responses grouped by graph selected --> condition --> question
+open_ended %>%
+  arrange(choice_label, motivation, question, emphasis) %>%
+  group_by(choice_label, motivation) %>%
+  group_walk(function(df, key) {
+    # header
+    cat("\n==========", as.character(key$choice_label), "|", as.character(key$motivation), "==========\n")
+    pwalk(df, function(subject_id, emphasis, question, answer, ...) {
+      # label for each response
+      cat(sprintf("\n[%s | %s | %s]\n", subject_id, emphasis, question))
+      cat(str_wrap(answer, width = 80), "\n")
+    })
+  })
+```
+
 
 ## Discussion
 
