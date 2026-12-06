@@ -34,5 +34,6 @@ Stimuli, data, and analysis script for a replication of Study 2 of Amemiya et al
 ├── renv/
 ├── renv.lock
 ├── LICENSE
-└── README.md
+├── README.md
+└── amemiya2024.Rproj
 ```
