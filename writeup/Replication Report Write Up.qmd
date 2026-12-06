@@ -9,7 +9,6 @@ format:
 ---
 
 ## Introduction
-
 Study 2 of Amemiya et al. (2024) finds that adults who wanted to persuade others to support or reject a public policy selectively presented comparison cases that encourage counterfactual inferences consistent with their position. Specifically, participants in the *Motivated to Support* condition were more likely to show the supporting comparison cases than participants in the *Motivated to Reject* condition, and that participants in the *Motivated to Reject* condition were more likely to show the rejecting comparison cases than participants in the *Motivated to Support* condition. 
 
 I chose to replicate this study because I'm interested in the development of our ability to understand that the way evidence was selected affects how much weight we should give it. Past work has shown that young children are sensitive to how samples are generated (Kushnir et al., 2010) and can strategically select true evidence to deceive others (Rhodes et al., 2015). These studies, along with the target study, primarily approach the problem from the perspective of the person producing or selecting evidence, but I aim to also investigate the less-studied child-as-consumer side and to examine the relation between these two sides of the problem: 1) understanding how to select evidence to persuade someone, and 2) recognizing that the process by which true evidence is selected affects the value of that evidence (how informative it is). This project would provide an important foundation for my future work by establishing whether the evidence-selection behavior observed in adults can be replicated before extending the paradigm to investigate how children might produce and evaluate selectively presented evidence.
@@ -20,94 +19,93 @@ See the project repository [here](https://github.com/cqing5/amemiya2024) and the
 
 
 ## Methods
-
 ### Power Analysis
-The power analysis below indicates that 68 participants would be needed to detect a medium to large effect size (w = .40) with a power of .80 and alpha level of .05. Note that the authors conducted a power analysis in G*Power that indicated they would need 61 participants to detect the same effect, and that they roughly doubled their sample size to 120 to allow for exploratory analyses. 
+The power analysis below indicates that 68 participants would be needed to detect a medium to large effect size (w = .40) with a power of .80 and alpha level of .05. The authors of the original study conducted a power analysis in G*Power that indicated they would need 61 participants to detect the same effect, but they roughly doubled their sample size to 120 to allow for exploratory analyses. 
 
 ```{r}
 library(pwr)
 
 power_analysis <- pwr.chisq.test(w = 0.40, df = 3, sig.level = 0.05, power = 0.80)
 power_analysis$N
-
 ```
 
 ### Planned Sample
-Participants will consist of undergraduate students attending a large, public university in the West Coast region of the United States. To account for participant attrition or exclusion due to failed comprehension checks, I will recruit approximately 20% more participants than the target analyzable sample to account for exclusions, using the exclusion rate reported in the original study (approximately 14%) as an estimate. As a result, I aim to recruit 82 participants.
+Participants will consist of undergraduate students attending a large, public university in the West Coast region of the U.S. To account for participant attrition or exclusion due to failed comprehension checks, I planned to recruit approximately 20% more participants than the target analyzable sample to account for exclusions, using the exclusion rate reported in the original study (approximately 14%) as an estimate. As a result, I aimed to recruit 82 participants.
 
 ### Materials
-This replication will utilize a web-based experiment built with jsPsych that is expected to take each participant a maximum of 10-15 minutes to complete. (Once I have the link to the experiment, I'll put it here.)
+This replication utilized a [web-based experiment](https://cqing5.github.io/amemiya2024/) built with jsPsych that took participants an average of approximately 14 minutes to complete. 
 
 ### Procedure	
 #### Training Modules
-Participants will first complete two training modules designed to help them to interpret the key figure used in the experimental manipulation: a *locations* training module on whether the locations were U.S. states or islands, and a *graph comprehension* training module covering how to interpret each element of the graph depicting the case rates in each location. Participants will receive corrective feedback on all questions in these training sections. 
+Participants first completed two training modules designed to help them to interpret the key figure used in the experimental manipulation: a *locations* training module on whether the locations were U.S. states or islands, and a *graph comprehension* training module covering how to interpret each element of the graph depicting the case rates in each location. Participants received corrective feedback on all questions in these training sections. 
 
 #### Experimental Manipulation
-Participants will read the following vignette about a novel virus:
+Participants then read the following vignette about a novel virus:
 
 "November 2024 -- In five regions of the world (Hawaii, United States; Hokkaido, Japan; Te Waipounamu, New Zealand; Oregon, United States; California, United States), there was a novel virus that began to spread. Leaders of the regions were unsure about what to do because this was a novel virus that had never been seen before. But, together, the leaders decided on a set of public policies, called Policy A. Hawaiian leaders chose to implement Policy A on Day 5 to see if it would reduce infections. The other four regions did not implement Policy A, waiting to see whether it worked in Hawaii." This will be followed by a multiple choice attention check asking which region was the only one to implement Policy A. 
 
-Participants then read the following vignette as they are randomly assigned to imagine being a politician who either strongly believes Policy A would be effective (*Motivated to Support* condition), or strongly believes Policy A would be ineffective (*Motivated to Reject* condition):
+Next, participants read the following vignette as they were randomly assigned to imagine being a politician who either strongly believes Policy A would be effective (*Motivated to Support* condition), or strongly believes Policy A would be ineffective (*Motivated to Reject* condition):
 
 "Imagine that you are a politician who really [believes/does not believe] that Policy A will work to reduce the spread of the virus. You have done a lot of research, and you strongly believe that Policy A will be [effective/ineffective]." 
 
-Next, participants will view a full five-location graph and describe the data in their own words. The graph is a figure that plots new virus cases over Days 0-10 for all five regions, with a vertical line at Day 5 marking the intervention. Hawaii's cases are shown to drop sharply right after Day 5, so there was strong temporal covariation between policy and decline in every condition. Oregon and California kept climbing after Day 5, implying the supporting counterfactual inference that Hawaii's cases would have continued to rise without the policy. Hokkaido and Te Waipounamu declined on their own after Day 5, implying the rejecting counterfactual inference that Hawaii's cases would have fallen even without the policy.
+Participants then viewed a full five-location graph and described the data in their own words. The graph is a figure that plots new virus cases over Days 0-10 for all five regions, with a vertical line at Day 5 marking the intervention. Hawaii's cases are shown to drop sharply right after Day 5, so there was strong temporal covariation between policy and decline in every condition. Oregon and California kept climbing after Day 5, implying the supporting counterfactual inference that Hawaii's cases would have continued to rise without the policy. Hokkaido and Te Waipounamu declined on their own after Day 5, implying the rejecting counterfactual inference that Hawaii's cases would have fallen even without the policy. To counterbalance whether the U.S. states or islands were causal, there was another set of graphs that swapped the labels of Oregon and California with Hokkaido and Te Waipounamu.
 
-The primary outcome is whether participants would use comparison cases to their advantage, such that they would choose to show supporting comparison cases implying the counterfactual that virus cases would have been worse in the Motivated to Support condition (i.e., Option B), but would show the rejecting comparison cases implying that the counterfactual that virus cases would have declined anyway in the Motivated to Reject condition (i.e., Option C). Participants will choose one of the four following graphs to present on the nightly news in support of their assigned position and provide an open-ended explanation for their choice: (a) Target only: Hawaii's trajectory alone (this option is included to assess whether participants prefer to include comparison cases when given the choice not to); (b) Target + Supporting Comparisons: Hawaii plus Oregon and California; (c) Target + Rejecting Comparisons: Hawaii plus Hokkaido and Te Waipounamu; and (d) Target + All Comparisons: all five regions. I will counterbalance whether the U.S. states or islands were causal by creating another set of graphs that swap the labels of Oregon and California with Hokkaido and Te Waipounamu. 
+The primary outcome is whether participants would use comparison cases to their advantage, such that they would choose to show supporting comparison cases implying the counterfactual that virus cases would have been worse in the Motivated to Support condition (i.e., Option B), but would show the rejecting comparison cases implying that the counterfactual that virus cases would have declined anyway in the Motivated to Reject condition (i.e., Option C). Participants choose one of the four following graphs to present on the nightly news in support of their assigned position and provide an open-ended explanation for their choice: (a) Target only: Hawaii's trajectory alone (this option is included to assess whether participants prefer to include comparison cases when given the choice not to); (b) Target + Supporting Comparisons: Hawaii plus Oregon and California; (c) Target + Rejecting Comparisons: Hawaii plus Hokkaido and Te Waipounamu; and (d) Target + All Comparisons: all five regions.  
 
-Participants will complete two in-story checks with feedback, plus five final comprehension checks. Only the final five are used for exclusion.
+Participants complete two in-story checks with feedback, plus five final comprehension checks. Only the final five are used for exclusion.
 
 ### Analysis Plan
-To be included in the analyses, participants will need to get all five comprehension/manipulation check questions correct. The exclusion criteria will be preregistered before data collection. 
+To be included in the analyses, participants need to answer all five comprehension check questions correctly. This exclusion criterion was preregistered before data collection. 
 
 I will use a Chi-square test on a 2 (motivation: Support vs. Reject) × 4 (data selection: Target Only, Target + Supporting, Target + Rejecting, Target + All) contingency table to evaluate whether participants' graph selection varies by study condition. I will follow this up by testing whether participants selectively present comparisons consistent with their assigned position by running two sets of logistic regressions: one that predicts selecting the supporting comparison cases (Option B), and one that predicts selecting the rejecting comparison cases (Option C).  
 
 ### Differences from Original Study
-First, the original study recruited both college undergraduates and participants from Prolific, whereas I will recruit exclusively from a college undergraduate participant pool. As a result, my sample will may be less demographically diverse. However, the effect size with these participants is larger, and this would allow for a closer replication, as the students from the original study are also from UCSD. 
+First, the original study recruited both college undergraduates and participants from Prolific, whereas I will recruit exclusively from a college undergraduate participant pool. As a result, my sample may be less demographically diverse. However, the effect size with these participants is larger in the original study, and this would allow for a closer replication, as the students from the original study are also from UCSD.
 
 Second, the original study was implemented in Qualtrics, whereas I will implement the task using jsPsych. I will use the authors’ publicly available materials and analysis code as a starting point and adapt everything to reproduce the original procedure as closely as possible, including the training modules, corrective feedback, and counterbalancing.
 
-Third, the original study presented the vignette through videos in which chunks of text were read aloud, while participants in my replication will read the text without accompanying narration. This  may affect attention or comprehension, but I do not anticipate that it will substantially change the primary effect of motivated evidence selection. 
+Third, the original study presented the vignette through videos in which chunks of text were read aloud, while participants in my replication will read the text without accompanying narration. This may affect attention or comprehension, but I do not anticipate that it will substantially change the primary effect of motivated evidence selection. 
 
-Although restricting recruitment to undergraduates and removing video narration may limit generalizability or introduce procedural differences, I will minimize deviations from the original paradigm wherever possible. Given the large effect reported in the original study, I expect the primary effect to be reasonably robust to these changes, but I do recognize that differences in the sample  and implementation could influence the magnitude of the observed effect. 
+Although restricting recruitment to undergraduates and removing video narration may limit generalizability or introduce procedural differences, there were no other deviations from the original paradigm. Given the large effect reported in the original study, the primary effect was expected to be reasonably robust to these changes, but I recognize that differences in the sample  and implementation could influence the magnitude of the observed effect. 
 
 ### Methods Addendum (Post Data Collection)
-
-You can comment this section out prior to final report with data collection.
-
 #### Actual Sample
-  Sample size, demographics, data exclusions based on rules spelled out in analysis plan
-
+I received data from a total of 72 participants. Of those 72, 15 did not correctly answer all five comprehension checks, so 57 participants were retained for the analyses (*M* = 20.28, *SD* = 1.32; 46 women, 9 men, 2 other; 25 Asian, 13 Hispanic/Latino, 9 White, 1 Black, 1 Middle Eastern/Arab, 5 Mixed, 3 other; 28 liberal; 9 moderate; 5 conservative; and 15 who did not identify with a political orientation). 
+ 
 #### Differences from pre-data collection methods plan
-  Any differences from what was described as the original plan, or “none”.
-
+None
 
 ## Results
-
-
 ### Data preparation
-
-Exclude participants who do not get all of the comprehension checks correct. 
-	
-```{r}
-#### load relevant libraries and functions
+```{r, echo = TRUE}
 library(here)
 library(assertthat)
+library(knitr)
 library(tidyverse)
+library(jsonlite)
 library(lsr)
+library(logistf)
 
-### import data
+# import data
 files <- list.files(here("data", "raw"), full.names = TRUE)
 
-raw_data <- map_dfr(
-  files,
-  ~ read_csv(.x, col_types = cols(.default = "c"), show_col_types = FALSE) %>%
-      mutate(source_file = basename(.x))
-)
+# add new columnsource_file by extracting filename from path
+raw_data <- map_dfr(files, ~ read_csv(.x, col_types = cols(.default = "c")) %>%
+                      mutate(source_file = basename(.x)))
 
 # check that raw data has all expected columns
-assert_that(all(c("subject_id", "phase", "qid", "motivation", "emphasis",
+assert_that(all(c("subject_id", "phase", "response", "qid", "motivation", "emphasis",
         "choice_label", "correct", "time_elapsed") %in% names(raw_data)))
+
+# get one answer out of the JSON stored in 'response' for a given question id
+get_answer <- function(qid, response, question, key) {
+  # return NA if p skipped it
+  resp <- response[qid %in% question][1]
+  if (is.na(resp)) return(NA_character_)
+  val <- jsonlite::fromJSON(resp)[[key]]
+  if (is.null(val) || length(val) == 0 || is.na(val[1]) || val[1] == "") NA_character_
+  else as.character(val[1])
+}
 
 participants <- raw_data %>%
   group_by(source_file, subject_id) %>%
@@ -118,90 +116,153 @@ participants <- raw_data %>%
     emphasis     = first(emphasis),
     choice_label = choice_label[!is.na(choice_label)][1],
     total_min    = max(as.numeric(time_elapsed), na.rm = TRUE) / 60000,
+    # demographics
+    age       = get_answer(qid, response, "age_gender_race", "age"),
+    gender    = get_answer(qid, response, "age_gender_race", "gender"),
+    race      = get_answer(qid, response, "age_gender_race", "race"),
+    political = get_answer(qid, response, "political", "political"),
     .groups = "drop"
   )
 
+# clean/standardize demographic columns
+participants <- participants %>%
+  mutate(
+    gender = case_when(
+      str_detect(str_to_lower(gender), "wom|femal") ~ "Woman",
+      str_detect(str_to_lower(gender), "male|man") ~ "Man",
+      TRUE ~ "Other"
+    ),
+    race_lower = str_to_lower(str_trim(race)),
+    race_clean = case_when(
+      str_detect(race_lower, ",|&|\\band\\b") |
+        str_detect(race_lower, "white latina|white latino|mixed") ~ "Multi ethnic",
+      str_detect(race_lower, "middle eastern|arab") ~ "Middle Eastern/Arab",
+      str_detect(race_lower, "caucasian|white") ~ "White",
+      str_detect(race_lower, "asian|chinese|korean|filipino") ~ "Asian",
+      str_detect(race_lower, "hispanic|latino|latina|latinx|mexican") ~ "Hispanic/Latino",
+      str_detect(race_lower, "black|african") ~ "Black",
+      TRUE ~ "Other"
+    ),
+      political = case_when(
+        political %in% c("Extremely Liberal", "Liberal", "Slightly Liberal") ~ "Liberal",
+        political %in% c("Extremely Conservative", "Conservative", "Slightly Conservative") ~ "Conservative",
+        political == "Moderate/Middle of the Road" ~ "Moderate",
+        political == "Haven't thought about it much" ~ "Haven't thought about it much"
+    )
+  ) %>%
+  select(-race_lower)
+
 data_for_analysis <- participants %>%
-  # exclude participants who don't pass all checks
+  # exclude ps who don't pass all 5 checks
   filter(n_correct == 5, !is.na(choice_label)) %>%
   mutate(
-    motivation        = factor(motivation, levels = c("support", "reject")),
-    choice_label      = factor(choice_label),
-    # codings for logistic regressions (same as the original study)
-    cond_support      = as.integer(motivation == "support"),
-    cond_reject       = as.integer(motivation == "reject"),
-    emphasis_island   = if_else(emphasis == "Island", 1, -1),
+    motivation = factor(motivation, levels = c("support", "reject")),
+    choice_label = factor(choice_label),
+    # codings for logistic regressions (same as original study)
+    cond_support = as.integer(motivation == "support"),
+    cond_reject = as.integer(motivation == "reject"),
+    emphasis_island = if_else(emphasis == "Island", 1, -1),
     select_supporting = as.integer(choice_label == "target_support"), # option B
-    select_rejecting  = as.integer(choice_label == "target_reject") # option C
+    select_rejecting = as.integer(choice_label == "target_reject"), # option C
+    # text to number
+    age = parse_number(age)
   )
 
+# demographic summaries
+data_for_analysis %>%
+  summarise(mean(age), sd(age))
+table(data_for_analysis$gender)
+table(data_for_analysis$race_clean)
+table(data_for_analysis$political)
+```
+
+#### Sanity Checks
+```{r, echo = TRUE}
 # check that all four motivation x emphasis cells have participants
 assert_that(nrow(distinct(data_for_analysis, motivation, emphasis)) == 4)
 
-cat("Number of participants retained:", nrow(data_for_analysis), "\n")
-cat("Average completion time:", mean(data_for_analysis$total_min), "minutes")
-```
+# graph choice counts by condition
+choice_levels <- c("target_only", "target_support", "target_reject", "target_all")
+choice_table <- data_for_analysis %>%
+  mutate(choice_label = factor(as.character(choice_label), levels = choice_levels)) %>%
+  count(motivation, choice_label, .drop = FALSE) %>%   
+  pivot_wider(names_from = choice_label, values_from = n) %>%
+  mutate(Total = rowSums(across(all_of(choice_levels))))
+choice_table
 
-```{r}
-### sanity check graphs
+# participants per motivation and emphasis cell
 ggplot(data_for_analysis, aes(x = motivation, fill = emphasis)) +
   geom_bar(position = position_dodge(width = 1)) +
   geom_text(stat = "count", aes(label = after_stat(count)),
-            position = position_dodge(width = 1), vjust = -0.4, size = 5) +
+            position = position_dodge(width = 1), vjust = -0.4, size = 3) +
   scale_x_discrete(labels = c("Motivated to Support", "Motivated to Reject")) +
-#  scale_y_continuous(expand = expansion(mult = c(0, 0.15))) +
   labs(title = "Participants per condition",
        x = "Motivation", y = "# of participants", fill = "Emphasis")
 
+# participants excluded + retained  
 participants %>%
   mutate(n_correct = factor(n_correct, levels = 0:5), passed = n_correct == "5") %>%
   ggplot(aes(x = n_correct, fill = passed)) +
   geom_bar() +
-  geom_text(stat = "count", aes(label = after_stat(count)), vjust = -0.4, size = 5) +
-  scale_fill_manual(values = c("TRUE" = "darkblue", "FALSE" = "gray"),
+  geom_text(stat = "count", aes(label = after_stat(count)), vjust = -0.4, size = 3) +
+  scale_fill_manual(values = c("TRUE" = "darkgreen", "FALSE" = "gray"),
                     labels = c("TRUE" = "Retained", "FALSE" = "Excluded")) +
   labs(title = "Checks answered correctly",
        x = "# of checks correct (out of 5)", y = "# of participants", fill = NULL)
 ```
 
 ### Confirmatory analysis
-#### Chi square test
-2 (motivation) x 4 (data selection) contingency table
-```{r}
+#### Chi-square test
+A Chi-square test was conducted to evaluate whether participants' graph selection varies by study condition. Data selections varied significantly by condition $\chi^2(3) = 24.54$, *p* < .001, Cramer’s V = .66. Because chisq.test(tab) warned about small expected counts, I also conducted a Fisher's exact test, *p* < .001. 
+
+```{r, echo = TRUE}
+# using a 2 (motivation) x 4 (data selection) contingency table
 tab <- table(data_for_analysis$motivation, data_for_analysis$choice_label)
 print(chisq.test(tab))
 
-cramersV(tab) # effect size
+# effect size
+cramersV(tab) 
 
 # fallback
 fisher.test(tab)
 ```
 
-#### Logistic regressions
-```{r}
+#### Logistic regressions {#sec-log}
+I followed up by testing whether participants selectively present comparisons consistent with their assigned position by running two sets of logistic regressions. The first logistic regression predicts selecting the supporting comparison cases (Option B).  Replicating the original findings, participants in the *Motivated to Support* condition were more likely to show the supporting comparison cases than participants in the *Motivated to Reject* Condition,  *B* = 1.85, *SE* = 0.60, *p* = .002, 95% CI [0.72, 3.08], *OR* = 6.35. 
+
+The second logistic regression predicts selecting the rejecting comparison cases (Option C).Similarly, participants in the Motivated to Reject condition were more likely to show the rejecting comparison cases than participants in the Motivated to Support condition, *B* = 3.44, *SE* = 1.10, *p* = .002, 95% CI [1.65, 6.40], *OR* = 31.11
+
+Note that these logistic regressions also test emphasis as a covariate to assess whether the emphasized dimension (islands vs. U.S. states) predicts participants’ graph choice. As this was part of a secondary analysis, see details and interpretations in the [the exploratory analyses section](#sec-exp). 
+
+```{r, echo = TRUE}
 # supporting comparison cases (option B)
 m_supporting <- glm(select_supporting ~ cond_support + emphasis_island,
                     data = data_for_analysis, family = "binomial")
 summary(m_supporting)
 confint(m_supporting)
-exp(coef(m_supporting))   # odds ratios
+# odds ratios
+exp(coef(m_supporting))   
 
 # rejecting comparison cases (option C)
 m_rejecting <- glm(select_rejecting ~ cond_reject + emphasis_island,
                    data = data_for_analysis, family = "binomial")
 summary(m_rejecting)
 confint(m_rejecting)
-exp(coef(m_rejecting))    # odds ratios
+# odds ratios
+exp(coef(m_rejecting))    
 ```
 
+#### Reproduction of Figure 6
+Note: the original study also included a Prolific sample; however, because this replication recruited only college students, comparisons are restricted to the original study’s college sample.  
+```{r, echo = TRUE}
+knitr::include_graphics(here("writeup","amemiya2024_fig6.png"))
+```
 
-*Side-by-side graph with original graph is ideal here*
-```{r}
-choice_levels <- c("target_only", "target_support", "target_reject", "target_all")
-
+```{r, echo = TRUE}
 data_for_analysis %>%
   mutate(choice_label = factor(as.character(choice_label), levels = choice_levels)) %>%
-  count(motivation, choice_label, .drop = FALSE) %>%   # .drop = FALSE keeps zero-count bars
+  # .drop = FALSE to keep zero-count bars
+  count(motivation, choice_label, .drop = FALSE) %>%   
   ggplot(aes(x = motivation, y = n, fill = choice_label)) +
   geom_col(position = position_dodge(), color = "black", width = 0.5) +
   scale_x_discrete(labels = c("Motivated to Support", "Motivated to Reject")) +
@@ -216,19 +277,31 @@ data_for_analysis %>%
        fill = "Data Options") +
   theme_classic()
 ```
+ 
+### Exploratory analyses {#sec-exp}
+#### Effect of Emphasized Dimension
+A secondary analysis tested whether the emphasized dimension (islands vs. U.S. states) predicts participants’ graph choice and whether it interacts with experimental condition, as in the original study. The logistic regressions for both the supporting and rejecting comparison cases (see [here](#sec-log)) show that emphasis did not predict which graph participants chose.  
 
-### Exploratory analyses
-For a secondary analysis, I will test whether the emphasized dimension (islands vs. U.S. states) predicts participants’ graph choice and whether it interacts with experimental condition, as in the original study.
+In addition, emphasis did not interact with condition for selecting the supporting comparison cases, *B* = 0.01, *SE* = 0.60, *p* = .99. For selecting the rejecting comparison cases, the standard logistic model showed separation (the interaction splits the data into the four condition × emphasis cells, but there was one cell where no participant chose the rejecting graph). As a result, I used Firth's penalized logistic regression instead. Emphasis did not interact with condition, *B* = −0.63, *SE* = 0.93, 95% CI [−3.21, 1.07], *p* = .48.
 
-I will analyze participants' open-ended responses explaining their selections ("Imagine that someone saw all of the data for all 5 cities, and asked why you to explain why you chose to show this particular graph"). These qualitative responses will be explored to make sense of the graph selections. Of interest here is the extent to which participants mention that Hawaii shares similarities with the locations that they chose (e.g., if they chose to only show the others islands, if they say Hawaii is more similar to other islands than the other U.S. states). It is expected that participants will be especially likely to claim similarity when those locations' data support their causal claim.
+```{r, echo = TRUE}
+summary(glm(select_supporting ~ cond_support * emphasis_island, data = data_for_analysis, family = "binomial"))
 
-```{r}
-library(jsonlite)
+# use Firth instead of standard logistic regression
+# summary(glm(select_supporting ~ cond_support * emphasis_island, data = data_for_analysis, family = "binomial"))
 
-# turn one JSON string from the response column into a table with one row per question/answer
+firth_rej <- logistf(select_rejecting ~ cond_reject * emphasis_island, data = data_for_analysis)
+summary(firth_rej)
+```
+
+#### Open-Ended Responses
+I also explored participants' open-ended responses explaining their selections ("Imagine that someone saw all of the data for all 5 cities, and asked why you to explain why you chose to show this particular graph") to make sense of the graph selections. Of the 44 participants who selectively showed the comparison cases consistent with their assigned position, 15 (34%) generated explanations for why the locations they highlighted were more relevant, compared to 41% of participants in the original study. In addition, 9 of the 44 (20%) participants explicitly stated that the locations in the graph they chose were similar to Hawaii (e.g., "Hokkaido, Hawaii, and Te Waipounamu are the most geographically comparable to each other" or why the locations left out were different (e.g., the U.S. states "are not directly connected to Hawaii as it is an island"). 
+
+```{r, echo = TRUE}
+# turn one JSON string from response column into a table with one row per question/answer
 # return empty table if row has no open-ended response (those rows will get dropped when unnested)
 parse_response <- function(x) {
-  if (is.na(x) || !str_detect(x, "convince_audience|justify_choice")) return(tibble())
+  if (is.na(x) || !str_detect(x, "justify_choice")) return(tibble())
   parsed <- tryCatch(fromJSON(x), error = function(e) NULL)
   # if JSON couldn't be read, return an empty table
   if (is.null(parsed)) return(tibble())
@@ -242,9 +315,10 @@ open_ended <- raw_data %>%
   select(source_file, subject_id, response) %>%
   # run parse_response fxn on every row to make column where each cell has a table with the question and answer
   mutate(parsed = map(response, parse_response)) %>%
-  # drop rows with an empty table
+  # drop rows with empty table
   unnest(parsed) %>%
-  # attach each p's condition, emphasis, and graph selection; use inner join to keep only participants in data_for_analysis (those who passed the checks and made a choice)
+  # attach each p's condition, emphasis, and graph selection
+  # use inner join to keep only participants in data_for_analysis (those who passed the checks and made a choice)
   inner_join(
     data_for_analysis %>% select(source_file, subject_id, motivation, emphasis, choice_label),
     by = c("source_file", "subject_id")
@@ -252,10 +326,11 @@ open_ended <- raw_data %>%
   # drop raw JSON column (now parsed)
   select(-response)
 
-# show responses grouped by graph selected --> condition --> question
+# output a few responses for easy viewing 
 open_ended %>%
   arrange(choice_label, motivation, question, emphasis) %>%
   group_by(choice_label, motivation) %>%
+  slice_head(n = 3) %>%
   group_walk(function(df, key) {
     # header
     cat("\n==========", as.character(key$choice_label), "|", as.character(key$motivation), "==========\n")
@@ -266,14 +341,51 @@ open_ended %>%
     })
   })
 ```
+#### Examining *Motivated to Reject* Graph Selections 
+Finally, because the bars in the *Motivated to Reject* condition appeared more similar in height than in the original study, I decided to conduct additional post-hoc analyses to examine differences in graph selections. A chi-square goodness-of-fit test (using simulated p-values due to small sample size) indicated that, overall, graph selections differed significantly from an equal distribution across the four graph types $\chi^2(3) = 10.91$, *p* = .01. While this indicates that at least one graph type was selected at a different rate than expected under equal preference, it does not identify which graph(s) drove that difference. As a result, I also conducted pairwise exact binomial tests to examine differences in graph selections. The difference in participant selections of the  *target_reject* graph vs. the *target_all* graph was not statistically significant, *p* = .21. A similar pattern was observed for the *target_reject* vs. *target_support* graph, *p* = .48. However, these pairwise tests may have limited statistical power because they are based on smaller subsets of participants.
 
+```{r, echo = TRUE}
+# counts of each graph selected in motivated to reject condition
+reject_counts <- data_for_analysis %>%
+  filter(motivation == "reject") %>%
+  pull(choice_label) %>%
+  as.character() %>%
+  factor(levels = choice_levels) %>%
+  table()
+
+# overall, do selections across the 4 graphs differ from an equal distribution?
+chisq.test(reject_counts)
+# to deal w small sample size
+set.seed(123)
+chisq.test(reject_counts, simulate.p.value = TRUE, B = 10000) 
+
+# target_reject vs target_all
+binom.test(
+  reject_counts[["target_reject"]],
+  reject_counts[["target_reject"]] + reject_counts[["target_all"]],
+  p = 0.5
+)
+
+# target_reject vs target_support
+binom.test(
+  reject_counts[["target_reject"]],
+  reject_counts[["target_reject"]] + reject_counts[["target_support"]],
+  p = 0.5
+)
+```
 
 ## Discussion
 
 ### Summary of Replication Attempt
+## Discussion
+This replication of Amemiya, Heyman, and Walker (2024) found that participants, when reasoning from the perspective of a politician who is motivated to make a specific causal claim, were more likely to present comparison cases consistent with their assigned position, even though the underlying data were the same across conditions. Specifically, participants in the *Motivated to Support* condition were more likely to select graphs containing comparison cases that implied the counterfactual inference supporting the effectiveness of Policy A than participants in the *Motivated to Reject* condition. Conversely, participants in the *Motivated to Reject* condition were more likely to select graphs containing comparison cases that implied the counterfactual inference undermining the effectiveness of the policy. Participants’ graph selections also varied by experimental condition. Overall, these results indicate a successful replication of the original finding and are consistent with the authors' central prediction that participants would use comparison cases to their advantage to influence others' causal beliefs. However, although the primary findings replicated in the predicted directions, the effect size and odds ratios were smaller in magnitude in the replication than in the original study. See [the commentary section](#sec-comm) below for insights on this. 
 
-Open the discussion section with a paragraph summarizing the primary result from the confirmatory analysis and the assessment of whether it replicated, partially replicated, or failed to replicate the original result.  
+### Commentary {#sec-comm}
+Differences between the original and the present replication should be considered when interpreting the results and comparing findings. First, the final sample consisted of 57 undergraduate participants, fewer than the planned analyzable sample of 68 and the 120 participants recruited in the original study. This smaller sample likely contributed to the smaller observed effect sizes and odds ratios and reduced the precision of estimates and the power to detect more subtle differences in graph selection. Nevertheless, the samples were similar in several demographic respects: both consisted predominantly of young women, included substantial proportions of Asian participants, and had similar proportions of participants who did not identify with a political orientation. Second, exclusions were unevenly distributed across conditions, leaving 34 participants in the *Motivated to Support* condition and only 23 in the *Motivated to Reject* condition. This imbalance may have reduced the precision of estimates in the *Motivated to Reject* condition and the comparability of the two conditions, especially given the relatively small total sample. This also raises the possibility that exclusion rates were related to participant condition, meaning that the resulting sample might differ systematically across conditions. Other differences in implementation are less likely to have substantially altered the primary findings: given that the substantive task and survey elements were preserved, implementing the task in jsPsych rather than Qualtrics and omitting the video component were unlikely to have fundamentally changed the evidence-selection process. 
 
-### Commentary
+Exploratory analyses provided additional insight into how participants approached evidence selection. Whether participants were shown the U.S. states or the islands as the emphasized comparison dimension did not predict their graph choices, nor did emphasis interact with experimental condition. This suggests that participants’ selections were more closely associated with their assigned motivational position than with the particular geographic dimension emphasized in the graph. Open-ended explanations also offered some insight into participants’ reasoning, as many participants readily justified their decision to selectively highlight certain cases in terms of the relevance or comparability of the evidence (e.g., reasons why the comparison case they showed was more relevant than the case they withheld).
 
-Add open-ended commentary (if any) reflecting (a) insights from follow-up exploratory analysis, (b) assessment of the meaning of the replication (or not) - e.g., for a failure to replicate, are the differences between original and present study ones that definitely, plausibly, or are unlikely to have been moderators of the result, and (c) discussion of any objections or challenges raised by the current and original authors about the replication attempt.  None of these need to be long.
+Post-hoc analyses further examined the distribution of graph selections within the *Motivated to Reject* condition, where the differences between graph-selection frequencies appeared less pronounced than in the original study. A chi-square goodness-of-fit test indicated that selections differed significantly from an equal distribution across the four graph types, but pairwise comparisons between *target_reject* and *target_all* and between *target_reject* and *target_support* were not statistically significant. However, statistical power for these pairwise tests is limited, and they do not contradict the confirmatory finding that participants’ graph selections differed by motivational condition.
+
+Ultimately, despite limitations, the replication reproduced both predicted directional effects and provides converging evidence that people selectively use comparison cases when prompted to influence others’ causal judgments. This suggests that this pattern is robust to at least some changes in sample and experimental implementation.  
+
