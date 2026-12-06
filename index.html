@@ -26,7 +26,8 @@
 <body></body>
 <script>
 (async function () {
-  // balanced condition assignment with random fallback; DataPipe hands out condition numbers 0-3 in rotation
+  // balanced condition assignment with random fallback
+  // DataPipe hands out condition numbers 0-3 in rotation
   var DATAPIPE_ID = "mxFHTxfnA4hO";
   var CELLS = [
     { motivation: 'support', emphasis: 'US' },
@@ -56,7 +57,7 @@
       condition_index = n;
       assignment_source = 'datapipe';
     } catch (e) {
-      // random fallback (jsPsych doesn't exist yet, so use Math.random)
+      // random fallback (before jsPsych init so use Math.random)
       console.warn('DataPipe condition assignment failed; using random fallback.', e);
       condition_index = Math.floor(Math.random() * 4);
       assignment_source = 'random_fallback';
@@ -72,7 +73,7 @@
       //redirect to SONA
       window.location = "https://ucsd.sona-systems.com/webstudy_credit.aspx?experiment_id=3172&credit_token=31cbecdc27fd4b44abc3df1e96b767ab&survey_code="+id;
     },
-    // send the data to DataPipe
+    // send data to DataPipe
     extensions: [
       {
         type: jsPsychExtensionPipe,
@@ -86,23 +87,13 @@
     ]
   });
 
-  // give each participant a random ID; their data file is named after it
+  // give each participant a random ID (their data file is named after it)
   var subject_id = jsPsych.randomization.randomID(10);
 
   // get SONA ID
   var id = jsPsych.data.getURLVariable('id');
 
-  // **** OLD **** randomly assign participants to: 
-  //   motivation: "support" or "reject"
-  //   emphasis:    "US" or "Island" (which comparison set is the "supporting" one)
-  // assign server-side and pass in the URL, e.g. index.html?motivation=reject&emphasis=Island
-// var params = new URLSearchParams(window.location.search);
-//   var motivation = params.get('motivation') ||
-//     jsPsych.randomization.sampleWithoutReplacement(['support', 'reject'], 1)[0];
-//   var emphasis = params.get('emphasis') ||
-//     jsPsych.randomization.sampleWithoutReplacement(['US', 'Island'], 1)[0];
-
-// use to check counts
+// use to check counts while testing
   // console.log('ASSIGNMENT:', assignment_source, 'condition_index =', condition_index, motivation, emphasis);
 
   // save condition info on every row of data
@@ -114,7 +105,7 @@
     assignment_source: assignment_source
   });
 
-  // condition-dependent wording (to use in the vignettes/questions)
+  // condition-dependent wording (to use in vignettes/questions)
  var M = (motivation === 'support') ? {
     believe: 'believes',
     effective: 'effective',
@@ -167,13 +158,14 @@
     };
   }
 
-  // multiple-choice / select-all question(s) on one page, followed by feedback
-  // use opts.id/prompt/options/correct for a single question, or opts.items (array of {id, prompt, options, correct}) to put several single-choice questions on one page
-  // opts.right / opts.wrong = feedback HTML shown after a correct / incorrect answer
+  // build one quiz page (single-choice or select-all)
+  // returns array of trials: [question] or [question, feedback]
     function quiz(opts) {
     var multi = opts.multi || false;
     var phase = opts.phase || 'training';
     var give_feedback = (opts.feedback === undefined) ? true : opts.feedback;
+    // a quiz page holds a list of questions; use opts.items (array of {id, prompt, options, correct}) to put several questions on 1 pg
+    // otherwise build a single-question list from opts.id / prompt / options / correct
     var items = opts.items || [{ id: opts.id, prompt: opts.prompt, options: opts.options, correct: opts.correct }];
 
     function answer(item) {
@@ -184,8 +176,10 @@
     }
 
     var question = {
+      // checkboxes if multi, otherwise radio buttons
       type: multi ? jsPsychSurveyMultiSelect : jsPsychSurveyMultiChoice,
       preamble: (opts.image ? img(opts.image, 700) : '') + (opts.preamble || ''),
+      // answer options are shuffled for each participant unless shuffle is false
       questions: items.map(function (item) {
         return { prompt: item.prompt, name: item.id, options: (opts.shuffle === false) ? item.options : jsPsych.randomization.shuffle(item.options), required: true };
       }),
@@ -204,7 +198,7 @@
     };
     if (!give_feedback) { return [question]; }
 
-    // feedback screen, shown after every question (different text if right vs. wrong)
+    // feedback shown after every question (different text if right vs. wrong)
     var feedback = {
       type: jsPsychHtmlButtonResponse,
       stimulus: function () {
@@ -398,7 +392,7 @@ timeline = timeline.concat(quiz({
     'Policy A will be <b>' + M.effective + '</b>.</p>'
   ));
 
-  // manipulation check
+  // manipulation check w/ feedback
  timeline = timeline.concat(quiz({
     id: 'motivation_passage_check', phase: 'attention',
     prompt: 'According to the passage above, you as a politician:',
@@ -418,7 +412,7 @@ timeline = timeline.concat(quiz({
 ));
 
   // DV: DATA SELECTION
-  var chosen = null; // letter of the graph the participant picks
+  var chosen = null; 
 
   var graph_selection = {
     type: jsPsychHtmlButtonResponse,
@@ -468,7 +462,7 @@ timeline = timeline.concat(quiz({
   };
   timeline.push(justify);
 
-  // COMPREHENSION / MANIPULATION CHECKS (no feedback)
+  // COMPREHENSION / MANIPULATION CHECKS (no feedback; used for exclusion)
   timeline.push(info('<p>In these final few questions, you will share what you remember from the story you just heard about.</p>'));
 
     timeline = timeline.concat(quiz({
