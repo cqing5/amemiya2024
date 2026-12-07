@@ -94,13 +94,13 @@ raw_data <- map_dfr(files, ~ read_csv(.x, col_types = cols(.default = "c")) %>%
                       mutate(source_file = basename(.x)))
 
 # check that raw data has all expected columns
-assert_that(all(c("subject_id", "phase", "response", "qid", "motivation", "emphasis",
+assert_that(all(c("subject_id", "phase", "response", "assignment_source", "qid", "motivation", "emphasis",
         "choice_label", "correct", "time_elapsed") %in% names(raw_data)))
 
 # get one answer out of the JSON stored in 'response' for a given question id
 get_answer <- function(qid, response, question, key) {
-  # return NA if p skipped it
   resp <- response[qid %in% question][1]
+  # return NA if p skipped it
   if (is.na(resp)) return(NA_character_)
   val <- jsonlite::fromJSON(resp)[[key]]
   if (is.null(val) || length(val) == 0 || is.na(val[1]) || val[1] == "") NA_character_
@@ -112,7 +112,9 @@ participants <- raw_data %>%
   summarise(
     # count correct check answers
     n_correct    = sum(phase %in% "check" & correct == "true", na.rm = TRUE),
+    # motivation, emphasis, and assignment source show up on many rows per participant (written into every trial by jsPsych); use first() to collapse to one value
     motivation   = first(motivation),
+    assignment_source = first(assignment_source),
     emphasis     = first(emphasis),
     choice_label = choice_label[!is.na(choice_label)][1],
     total_min    = max(as.numeric(time_elapsed), na.rm = TRUE) / 60000,
@@ -154,7 +156,7 @@ participants <- participants %>%
 
 data_for_analysis <- participants %>%
   # exclude ps who don't pass all 5 checks
-  filter(n_correct == 5, !is.na(choice_label)) %>%
+  filter(n_correct == 5) %>%
   mutate(
     motivation = factor(motivation, levels = c("support", "reject")),
     choice_label = factor(choice_label),
@@ -209,6 +211,12 @@ participants %>%
                     labels = c("TRUE" = "Retained", "FALSE" = "Excluded")) +
   labs(title = "Checks answered correctly",
        x = "# of checks correct (out of 5)", y = "# of participants", fill = NULL)
+
+participants %>%
+  mutate(excluded = n_correct < 5) %>%
+  count(motivation, excluded) %>%
+  pivot_wider(names_from = excluded, values_from = n)
+
 ```
 
 ### Confirmatory analysis
@@ -381,11 +389,15 @@ binom.test(
 This replication of Amemiya, Heyman, and Walker (2024) found that participants, when reasoning from the perspective of a politician who is motivated to make a specific causal claim, were more likely to present comparison cases consistent with their assigned position, even though the underlying data were the same across conditions. Specifically, participants in the *Motivated to Support* condition were more likely to select graphs containing comparison cases that implied the counterfactual inference supporting the effectiveness of Policy A than participants in the *Motivated to Reject* condition. Conversely, participants in the *Motivated to Reject* condition were more likely to select graphs containing comparison cases that implied the counterfactual inference undermining the effectiveness of the policy. Participants’ graph selections also varied by experimental condition. Overall, these results indicate a successful replication of the original finding and are consistent with the authors' central prediction that participants would use comparison cases to their advantage to influence others' causal beliefs. However, although the primary findings replicated in the predicted directions, the effect size and odds ratios were smaller in magnitude in the replication than in the original study. See [the commentary section](#sec-comm) below for insights on this. 
 
 ### Commentary {#sec-comm}
-Differences between the original and the present replication should be considered when interpreting the results and comparing findings. First, the final sample consisted of 68 undergraduate participants, fewer than the 120 participants recruited in the original study. This smaller sample likely contributed to the smaller observed effect sizes and odds ratios and reduced the precision of estimates and the power to detect more subtle differences in graph selection. Nevertheless, the samples were similar in several demographic respects: both consisted predominantly of young women, included substantial proportions of Asian participants, and had similar proportions of participants who did not identify with a political orientation. Second, exclusions were unevenly distributed across conditions, leaving 41 participants in the *Motivated to Support* condition and only 27 in the *Motivated to Reject* condition. This imbalance may have reduced the precision of estimates in the *Motivated to Reject* condition and the comparability of the two conditions, especially given the relatively small total sample. This also raises the possibility that exclusion rates were related to participant condition, meaning that the resulting sample might differ systematically across conditions. Other differences in implementation are less likely to have substantially altered the primary findings: given that the substantive task and survey elements were preserved, implementing the task in jsPsych rather than Qualtrics and omitting the video component were unlikely to have fundamentally changed the evidence-selection process. 
+Differences between the original and the present replication should be considered when interpreting the results and comparing findings. First, the final sample consisted of 68 undergraduate participants, fewer than the 120 participants recruited in the original study. This could have contributed to the smaller observed effect sizes and odds ratios, as well as less precise estimates. Nevertheless, the samples were similar in terms of demographic composition: both consisted mostly of young women, included substantial proportions of Asian participants, and had similar proportions of participants who did not identify with a political orientation.
+
+Second, the conditions were unequal in size, with 41 participants (48 before exclusions) in the *Motivated to Support* condition and 27 (36 before exclusions) in the *Motivated to Reject* condition. The reason for this imbalance is unclear—DataPipe's built-in condition assignment and rotation worked as intended for 83 of the 84 participants who provided data, and only one participant received a random fallback assignment after a timeout. A more plausible explanation is that some participants were assigned a condition but never saved data or completed the study (although this cannot be directly verified from the available data), or it could simply be due to chance. Exclusions for failing the comprehension checks were relatively similar across conditions, with 7 of 48 participants (15%) excluded from the *Motivated to Support* condition and 9 of 36 (25%) excluded from the *Motivated to Reject* condition. However, an analysis to detect differences between exclusion rates would be under-powered, so condition-dependent exclusion cannot be ruled out at this stage. If exclusion was related to condition and/or graph selection, the retained participants might differ systematically across conditions, potentially biasing the estimated effects in an unknown direction. 
+
+Other differences in implementation are less likely to have substantially altered the primary findings, such as implementing the task in jsPsych rather than Qualtrics and omitting the video component, given that the substantive task and survey elements were preserved in the replication experiment. 
 
 Exploratory analyses provided additional insight into how participants approached evidence selection. Whether participants were shown the U.S. states or the islands as the emphasized comparison dimension did not predict their graph choices, nor did emphasis interact with experimental condition. This suggests that participants’ selections were more closely associated with their assigned motivational position than with the particular geographic dimension emphasized in the graph. Open-ended explanations also offered some insight into participants’ reasoning, as many participants readily justified their decision to selectively highlight certain cases in terms of the relevance or comparability of the evidence (e.g., reasons why the comparison case they showed was more relevant than the case they withheld).
 
 Post-hoc analyses further examined the distribution of graph selections within the *Motivated to Reject* condition, where the differences between graph-selection frequencies appeared less pronounced than in the original study. A chi-square goodness-of-fit test indicated that selections differed significantly from an equal distribution across the four graph types, but pairwise comparisons between *target_reject* and *target_all* and between *target_reject* and *target_support* were not statistically significant. However, statistical power for these pairwise tests is limited, and they do not contradict the confirmatory finding that participants’ graph selections differed by motivational condition.
 
-Ultimately, despite limitations, the replication reproduced both predicted directional effects and provides converging evidence that people selectively use comparison cases when prompted to influence others’ causal judgments. This suggests that this pattern is robust to at least some changes in sample and experimental implementation.  
+Ultimately, despite limitations, the replication reproduced both predicted directional effects and provides some converging evidence that people selectively use comparison cases when prompted to influence others’ causal judgments. This suggests that this pattern is robust to at least some changes in sample and experimental implementation.  
 
