@@ -70,7 +70,7 @@ Although restricting recruitment to undergraduates and removing video narration 
 
 ### Methods Addendum (Post Data Collection)
 #### Actual Sample
-I received data from a total of 72 participants. Of those 72, 15 did not correctly answer all five comprehension checks, so 57 participants were retained for the analyses (*M* = 20.28, *SD* = 1.32; 46 women, 9 men, 2 other; 25 Asian, 13 Hispanic/Latino, 9 White, 1 Black, 1 Middle Eastern/Arab, 5 Mixed, 3 other; 28 liberal; 9 moderate; 5 conservative; and 15 who did not identify with a political orientation). 
+I received data from a total of 84 participants. Of those 84, 16 did not correctly answer all five comprehension checks, so 68 participants were retained for the analyses (*M* = 20.28, *SD* = 1.28; 55 women, 10 men, 3 other; 29 Asian, 16 Hispanic/Latino, 11 White, 1 Black, 1 Middle Eastern/Arab, 5 Mixed, 5 other; 35 liberal; 9 moderate; 5 conservative; and 19 who did not identify with a political orientation). 
  
 #### Differences from pre-data collection methods plan
 None
@@ -127,7 +127,7 @@ participants <- raw_data %>%
 # clean/standardize demographic columns
 participants <- participants %>%
   mutate(
-    gender = case_when(
+    gender_clean = case_when(
       str_detect(str_to_lower(gender), "wom|femal") ~ "Woman",
       str_detect(str_to_lower(gender), "male|man") ~ "Man",
       TRUE ~ "Other"
@@ -171,7 +171,7 @@ data_for_analysis <- participants %>%
 # demographic summaries
 data_for_analysis %>%
   summarise(mean(age), sd(age))
-table(data_for_analysis$gender)
+table(data_for_analysis$gender_clean)
 table(data_for_analysis$race_clean)
 table(data_for_analysis$political)
 ```
@@ -213,7 +213,7 @@ participants %>%
 
 ### Confirmatory analysis
 #### Chi-square test
-A Chi-square test was conducted to evaluate whether participants' graph selection varies by study condition. Data selections varied significantly by condition $\chi^2(3) = 24.54$, *p* < .001, Cramer’s V = .66. Because chisq.test(tab) warned about small expected counts, I also conducted a Fisher's exact test, *p* < .001. 
+A Chi-square test was conducted to evaluate whether participants' graph selection varies by study condition. Data selections varied significantly by condition $\chi^2(3) = 34.28$, *p* < .001, Cramer’s V = .71. Because chisq.test(tab) warned about small expected counts, I also conducted a Fisher's exact test, *p* < .001. 
 
 ```{r, echo = TRUE}
 # using a 2 (motivation) x 4 (data selection) contingency table
@@ -228,9 +228,9 @@ fisher.test(tab)
 ```
 
 #### Logistic regressions {#sec-log}
-I followed up by testing whether participants selectively present comparisons consistent with their assigned position by running two sets of logistic regressions. The first logistic regression predicts selecting the supporting comparison cases (Option B).  Replicating the original findings, participants in the *Motivated to Support* condition were more likely to show the supporting comparison cases than participants in the *Motivated to Reject* Condition,  *B* = 1.85, *SE* = 0.60, *p* = .002, 95% CI [0.72, 3.08], *OR* = 6.35. 
+I followed up by testing whether participants selectively present comparisons consistent with their assigned position by running two sets of logistic regressions. The first logistic regression predicts selecting the supporting comparison cases (Option B).  Replicating the original findings, participants in the *Motivated to Support* condition were more likely to show the supporting comparison cases than participants in the *Motivated to Reject* Condition,  *B* = 1.93, *SE* = 0.56, *p* < .001, 95% CI [0.89, 3.08], *OR* = 6.90. 
 
-The second logistic regression predicts selecting the rejecting comparison cases (Option C).Similarly, participants in the Motivated to Reject condition were more likely to show the rejecting comparison cases than participants in the Motivated to Support condition, *B* = 3.44, *SE* = 1.10, *p* = .002, 95% CI [1.65, 6.40], *OR* = 31.11
+The second logistic regression predicts selecting the rejecting comparison cases (Option C).Similarly, participants in the Motivated to Reject condition were more likely to show the rejecting comparison cases than participants in the Motivated to Support condition, *B* = 3.77, *SE* = 1.09, *p* < .001, 95% CI [2.02, 6.71], *OR* = 43.27.
 
 Note that these logistic regressions also test emphasis as a covariate to assess whether the emphasized dimension (islands vs. U.S. states) predicts participants’ graph choice. As this was part of a secondary analysis, see details and interpretations in the [the exploratory analyses section](#sec-exp). 
 
@@ -282,7 +282,7 @@ data_for_analysis %>%
 #### Effect of Emphasized Dimension
 A secondary analysis tested whether the emphasized dimension (islands vs. U.S. states) predicts participants’ graph choice and whether it interacts with experimental condition, as in the original study. The logistic regressions for both the supporting and rejecting comparison cases (see [here](#sec-log)) show that emphasis did not predict which graph participants chose.  
 
-In addition, emphasis did not interact with condition for selecting the supporting comparison cases, *B* = 0.01, *SE* = 0.60, *p* = .99. For selecting the rejecting comparison cases, the standard logistic model showed separation (the interaction splits the data into the four condition × emphasis cells, but there was one cell where no participant chose the rejecting graph). As a result, I used Firth's penalized logistic regression instead. Emphasis did not interact with condition, *B* = −0.63, *SE* = 0.93, 95% CI [−3.21, 1.07], *p* = .48.
+In addition, emphasis did not interact with condition for selecting the supporting comparison cases, *B* = 0.21, *SE* = 0.56, *p* = .71. For selecting the rejecting comparison cases, the standard logistic model showed separation (the interaction splits the data into the four condition × emphasis cells, but there was one cell where no participant chose the rejecting graph). As a result, I used Firth's penalized logistic regression instead. Emphasis did not interact with condition, *B* = −0.62, *SE* = 0.91, 95% CI [−3.19, 1.03], *p* = .47.
 
 ```{r, echo = TRUE}
 summary(glm(select_supporting ~ cond_support * emphasis_island, data = data_for_analysis, family = "binomial"))
@@ -342,7 +342,7 @@ open_ended %>%
   })
 ```
 #### Examining *Motivated to Reject* Graph Selections 
-Finally, because the bars in the *Motivated to Reject* condition appeared more similar in height than in the original study, I decided to conduct additional post-hoc analyses to examine differences in graph selections. A chi-square goodness-of-fit test (using simulated p-values due to small sample size) indicated that, overall, graph selections differed significantly from an equal distribution across the four graph types $\chi^2(3) = 10.91$, *p* = .01. While this indicates that at least one graph type was selected at a different rate than expected under equal preference, it does not identify which graph(s) drove that difference. As a result, I also conducted pairwise exact binomial tests to examine differences in graph selections. The difference in participant selections of the  *target_reject* graph vs. the *target_all* graph was not statistically significant, *p* = .21. A similar pattern was observed for the *target_reject* vs. *target_support* graph, *p* = .48. However, these pairwise tests may have limited statistical power because they are based on smaller subsets of participants.
+Finally, because the bars in the *Motivated to Reject* condition appeared more similar in height than in the original study, I decided to conduct additional post-hoc analyses to examine differences in graph selections. A chi-square goodness-of-fit test (using simulated p-values due to small sample size) indicated that, overall, graph selections differed significantly from an equal distribution across the four graph types $\chi^2(3) = 14.63$, *p* = .002. While this indicates that at least one graph type was selected at a different rate than expected under equal preference, it does not identify which graph(s) drove that difference. As a result, I also conducted pairwise exact binomial tests to examine differences in graph selections. The difference in participant selections of the  *target_reject* graph vs. the *target_all* graph was not statistically significant, *p* = .12. A similar pattern was observed for the *target_reject* vs. *target_support* graph, *p* = .19. However, these pairwise tests may have limited statistical power because they are based on smaller subsets of participants.
 
 ```{r, echo = TRUE}
 # counts of each graph selected in motivated to reject condition
@@ -381,7 +381,7 @@ binom.test(
 This replication of Amemiya, Heyman, and Walker (2024) found that participants, when reasoning from the perspective of a politician who is motivated to make a specific causal claim, were more likely to present comparison cases consistent with their assigned position, even though the underlying data were the same across conditions. Specifically, participants in the *Motivated to Support* condition were more likely to select graphs containing comparison cases that implied the counterfactual inference supporting the effectiveness of Policy A than participants in the *Motivated to Reject* condition. Conversely, participants in the *Motivated to Reject* condition were more likely to select graphs containing comparison cases that implied the counterfactual inference undermining the effectiveness of the policy. Participants’ graph selections also varied by experimental condition. Overall, these results indicate a successful replication of the original finding and are consistent with the authors' central prediction that participants would use comparison cases to their advantage to influence others' causal beliefs. However, although the primary findings replicated in the predicted directions, the effect size and odds ratios were smaller in magnitude in the replication than in the original study. See [the commentary section](#sec-comm) below for insights on this. 
 
 ### Commentary {#sec-comm}
-Differences between the original and the present replication should be considered when interpreting the results and comparing findings. First, the final sample consisted of 57 undergraduate participants, fewer than the planned analyzable sample of 68 and the 120 participants recruited in the original study. This smaller sample likely contributed to the smaller observed effect sizes and odds ratios and reduced the precision of estimates and the power to detect more subtle differences in graph selection. Nevertheless, the samples were similar in several demographic respects: both consisted predominantly of young women, included substantial proportions of Asian participants, and had similar proportions of participants who did not identify with a political orientation. Second, exclusions were unevenly distributed across conditions, leaving 34 participants in the *Motivated to Support* condition and only 23 in the *Motivated to Reject* condition. This imbalance may have reduced the precision of estimates in the *Motivated to Reject* condition and the comparability of the two conditions, especially given the relatively small total sample. This also raises the possibility that exclusion rates were related to participant condition, meaning that the resulting sample might differ systematically across conditions. Other differences in implementation are less likely to have substantially altered the primary findings: given that the substantive task and survey elements were preserved, implementing the task in jsPsych rather than Qualtrics and omitting the video component were unlikely to have fundamentally changed the evidence-selection process. 
+Differences between the original and the present replication should be considered when interpreting the results and comparing findings. First, the final sample consisted of 68 undergraduate participants, fewer than the 120 participants recruited in the original study. This smaller sample likely contributed to the smaller observed effect sizes and odds ratios and reduced the precision of estimates and the power to detect more subtle differences in graph selection. Nevertheless, the samples were similar in several demographic respects: both consisted predominantly of young women, included substantial proportions of Asian participants, and had similar proportions of participants who did not identify with a political orientation. Second, exclusions were unevenly distributed across conditions, leaving 41 participants in the *Motivated to Support* condition and only 27 in the *Motivated to Reject* condition. This imbalance may have reduced the precision of estimates in the *Motivated to Reject* condition and the comparability of the two conditions, especially given the relatively small total sample. This also raises the possibility that exclusion rates were related to participant condition, meaning that the resulting sample might differ systematically across conditions. Other differences in implementation are less likely to have substantially altered the primary findings: given that the substantive task and survey elements were preserved, implementing the task in jsPsych rather than Qualtrics and omitting the video component were unlikely to have fundamentally changed the evidence-selection process. 
 
 Exploratory analyses provided additional insight into how participants approached evidence selection. Whether participants were shown the U.S. states or the islands as the emphasized comparison dimension did not predict their graph choices, nor did emphasis interact with experimental condition. This suggests that participants’ selections were more closely associated with their assigned motivational position than with the particular geographic dimension emphasized in the graph. Open-ended explanations also offered some insight into participants’ reasoning, as many participants readily justified their decision to selectively highlight certain cases in terms of the relevance or comparability of the evidence (e.g., reasons why the comparison case they showed was more relevant than the case they withheld).
 
