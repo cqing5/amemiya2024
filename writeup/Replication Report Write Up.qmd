@@ -89,7 +89,7 @@ library(logistf)
 # import data
 files <- list.files(here("data", "raw"), full.names = TRUE)
 
-# add new columnsource_file by extracting filename from path
+# add new column source_file by extracting filename from path
 raw_data <- map_dfr(files, ~ read_csv(.x, col_types = cols(.default = "c")) %>%
                       mutate(source_file = basename(.x)))
 
@@ -238,7 +238,7 @@ fisher.test(tab)
 #### Logistic regressions {#sec-log}
 I followed up by testing whether participants selectively present comparisons consistent with their assigned position by running two sets of logistic regressions. The first logistic regression predicts selecting the supporting comparison cases (Option B).  Replicating the original findings, participants in the *Motivated to Support* condition were more likely to show the supporting comparison cases than participants in the *Motivated to Reject* Condition,  *B* = 1.93, *SE* = 0.56, *p* < .001, 95% CI [0.89, 3.08], *OR* = 6.90. 
 
-The second logistic regression predicts selecting the rejecting comparison cases (Option C).Similarly, participants in the Motivated to Reject condition were more likely to show the rejecting comparison cases than participants in the Motivated to Support condition, *B* = 3.77, *SE* = 1.09, *p* < .001, 95% CI [2.02, 6.71], *OR* = 43.27.
+The second logistic regression predicts selecting the rejecting comparison cases (Option C). Similarly, participants in the Motivated to Reject condition were more likely to show the rejecting comparison cases than participants in the Motivated to Support condition, *B* = 3.77, *SE* = 1.09, *p* < .001, 95% CI [2.02, 6.71], *OR* = 43.27.
 
 Note that these logistic regressions also test emphasis as a covariate to assess whether the emphasized dimension (islands vs. U.S. states) predicts participants’ graph choice. As this was part of a secondary analysis, see details and interpretations in the [the exploratory analyses section](#sec-exp). 
 
@@ -344,7 +344,7 @@ open_ended %>%
     cat("\n==========", as.character(key$choice_label), "|", as.character(key$motivation), "==========\n")
     pwalk(df, function(subject_id, emphasis, question, answer, ...) {
       # label for each response
-      cat(sprintf("\n[%s | %s | %s]\n", subject_id, emphasis, question))
+      cat(sprintf("\n[%s | %s ]\n", subject_id, emphasis))
       cat(str_wrap(answer, width = 80), "\n")
     })
   })
@@ -392,7 +392,6 @@ This replication of Amemiya, Heyman, and Walker (2024) found that participants, 
 Differences between the original and the present replication should be considered when interpreting the results and comparing findings. First, the final sample consisted of 68 undergraduate participants, fewer than the 120 participants recruited in the original study. This could have contributed to the smaller observed effect sizes and odds ratios, as well as less precise estimates. Nevertheless, the samples were similar in terms of demographic composition: both consisted mostly of young women, included substantial proportions of Asian participants, and had similar proportions of participants who did not identify with a political orientation.
 
 Second, the conditions were unequal in size, with 41 participants (48 before exclusions) in the *Motivated to Support* condition and 27 (36 before exclusions) in the *Motivated to Reject* condition. The reason for this imbalance is unclear—DataPipe's built-in condition assignment and rotation worked as intended for 83 of the 84 participants who provided data, and only one participant received a random fallback assignment after a timeout. A more plausible explanation is that some participants were assigned a condition but never saved data or completed the study (although this cannot be directly verified from the available data), or it could simply be due to chance. Exclusions for failing the comprehension checks were relatively similar across conditions, with 7 of 48 participants (15%) excluded from the *Motivated to Support* condition and 9 of 36 (25%) excluded from the *Motivated to Reject* condition. However, an analysis to detect differences between exclusion rates would be under-powered, so condition-dependent exclusion cannot be ruled out at this stage. If exclusion was related to condition and/or graph selection, the retained participants might differ systematically across conditions, potentially biasing the estimated effects in an unknown direction. 
-
 Other differences in implementation are less likely to have substantially altered the primary findings, such as implementing the task in jsPsych rather than Qualtrics and omitting the video component, given that the substantive task and survey elements were preserved in the replication experiment. 
 
 Exploratory analyses provided additional insight into how participants approached evidence selection. Whether participants were shown the U.S. states or the islands as the emphasized comparison dimension did not predict their graph choices, nor did emphasis interact with experimental condition. This suggests that participants’ selections were more closely associated with their assigned motivational position than with the particular geographic dimension emphasized in the graph. Open-ended explanations also offered some insight into participants’ reasoning, as many participants readily justified their decision to selectively highlight certain cases in terms of the relevance or comparability of the evidence (e.g., reasons why the comparison case they showed was more relevant than the case they withheld).
